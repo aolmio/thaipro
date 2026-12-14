@@ -1,0 +1,2 @@
+const CS={cl:'',mk:'',ty:'',ln:''};
+const CEX={'mid||1':['กา','kaa · crow'],'mid||0':['กบ','gop · frog'],'mid่':['ไก่','gai · chicken'],'mid้':['เก้า','gao · nine'],'mid๊':['โต๊ะ','to · table'],'mid๋':['ตั๋ว','tua · ticket'],'high||1':['ขา','khaa · leg'],'high||0':['สิบ','sip · ten'],'high่':['สี่','sii · four'],'high้':['ห้า','haa · five'],'low||1':['มา','maa · come'],'low||0|0':['รัก','rak · love'],'low||0|1':['พูด','phuut · speak'],'low่':['พี่','phii · older sibling'],'low้':['ม้า','maa · horse']};

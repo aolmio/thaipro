@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Setup guide · Thai Tone Master</title>
+<link rel="stylesheet" href="css/base.css">
+<style>body{max-width:760px;margin:auto;padding:24px 18px 60px}h2{margin-top:28px}ol,ul{padding-left:22px}li{margin:6px 0}a{color:var(--ac)}code{background:var(--sf2);border-radius:5px;padding:1px 5px}</style>
+</head>
+<body>
+<p><a href="index.html">Back to the app</a></p>
+<h1>Setup guide</h1>
+<h2>1. Host the app</h2>
+<p>Opening <code>index.html</code> from your device works for study and Cloudflare sync. Google sign-in, app install and the microphone need an https address or <code>localhost</code>.</p>
+<ol>
+<li>In the Cloudflare dashboard, open Workers &amp; Pages, create a Pages project and choose direct upload.</li>
+<li>Upload every file and folder in this zip except <code>cloudflare</code>.</li>
+<li>Note the address, for example <code>https://your-app.pages.dev</code>.</li>
+</ol>
+<h2>2. Google Drive</h2>
+<ol>
+<li>In Google Cloud Console, create a project and enable the Google Drive API.</li>
+<li>Configure the OAuth consent screen and add your own account as a test user.</li>
+<li>Under Credentials, create an OAuth client ID of type Web application.</li>
+<li>Add your app address to Authorised JavaScript origins, with no path or trailing slash.</li>
+<li>In the app, open Backup &amp; sync, paste the client ID and press Connect.</li>
+</ol>
+<p>The app asks only for the <code>drive.file</code> permission, so it can see only files it created. They are stored in a Drive folder named Thai Tone Master. Google sign-in lasts about one hour, then press Connect again.</p>
+<h2>3. Cloudflare sync</h2>
+<ol>
+<li>Under Storage &amp; Databases, create a KV namespace.</li>
+<li>Create a Worker, replace its code with <code>cloudflare/worker.js</code> and deploy.</li>
+<li>In the Worker settings, add a KV binding named <code>TTM</code> that points to your namespace.</li>
+<li>Add a secret named <code>SYNC_TOKEN</code> with a long random value.</li>
+<li>Optional: add a variable named <code>ALLOWED_ORIGIN</code> with your app address.</li>
+<li>In the app, open Backup &amp; sync, enter the Worker address and the same token, then press Save and sync.</li>
+</ol>
+<p>Use the same token on each of your devices. It is stored in the browser, so only enter it on devices you trust. Cloudflare KV can take about a minute to show a change on another device.</p>
+<h2>How sync merges</h2>
+<p>Review words, history and word sources are combined, and deletions carry across. Scores, XP and daily counts keep the highest value from any device, so work done on two devices before syncing is not added together.</p>
+<h2>When a source cannot be reached</h2>
+<ul>
+<li>Dictionaries: words already saved on the device, then the original address, then your Drive or Cloudflare copy, then the snapshot in <code>data/</code>.</li>
+<li>Fonts: the saved copy, then Google Fonts, then the copy in <code>data/fonts/</code>, then your cloud copy.</li>
+<li>Translation: saved and synced translations, the phrasebook and word-by-word lookup still work. New sentences need an online or on-device translator.</li>
+<li>Speech: uses the Thai voice installed on your device.</li>
+</ul>
+<h2>Data credits and licences</h2>
+<ul>
+<li><code>data/wpn.js</code>: Thai-English transliteration dictionary by Wannaphong Phatthiyaphaibun, CC BY 4.0, reformatted. Source: github.com/wannaphong/thai-english-transliteration-dictionary</li>
+<li><code>data/arn.js</code>: word list from github.com/amornj/arn-thai, derived from LEXiTRON (NECTEC) with a Phupha word frequency list, reformatted. Check the LEXiTRON terms before sharing it.</li>
+<li><code>data/thcore.js</code>: from github.com/aolmio/thcore, reformatted. That repository states no licence, so keep this file private or remove it before publishing.</li>
+<li><code>data/fonts/</code>: fonts packaged by Fontsource. Licence texts are in <code>data/fonts/licenses/</code>.</li>
+</ul>
+</body>
+</html>
