@@ -9,7 +9,7 @@ const ok=R.words.filter(x=>x.g!==false),no=R.words.filter(x=>x.g===false);
 el.innerHTML=(ok.length?`<div class="wgrid">${ok.map(wc).join('')}</div>`:'')+(no.length?`<p class="wa" style="margin-top:10px">No dictionary meaning found for: ${no.map(x=>`<span class="th">${esc(x.w)}</span>`).join(' · ')}</p>`:'')}
 function view(){
 const out=$('#a-out');
-if(!R){out.innerHTML='<div class="empty card">Type anything above. Thai is analyzed right away, other languages are translated to Thai first.</div>';return}
+if(!R){out.innerHTML=`<div class="five"><h3>One syllable, five tones, five meanings</h3><p class="wa">Tap a word to analyze it, or type your own text.</p><div class="five-g">${[['คา','To be stuck','mid'],['ข่า','Galangal','low'],['ค่า','Value','falling'],['ค้า','To trade','high'],['ขา','Leg','rising']].map(([w,m,t])=>`<button class="five-c t-${t}" data-a="analyzew" data-v="${w}"><span class="g th">${w}</span>${contour([t])}<b>${T[t][0]}</b><span class="wa">${m}</span></button>`).join('')}</div></div>`;return}
 if(R.err){out.innerHTML=`<div class="empty card">${R.err===2?'No Thai letters found in the result.':`Could not translate this text${online()?'':' while offline'}${lastErr?` (${esc(lastErr)})`:''}. Check that your network allows translate.googleapis.com or api.mymemory.translated.net, then try again. You can also connect once, or download the on-device translator in the Offline tab. Words and phrases already saved, the built-in phrasebook and single English words work without a connection.`}</div>`;return}
 const r=R,fl=r.flat,s=fl[sel]||fl[0];
 let k=0;

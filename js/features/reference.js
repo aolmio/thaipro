@@ -4,6 +4,10 @@ if(ks.length)await idb.tx('dict','readwrite',o=>{ks.forEach(k=>o.delete(k))});
 ks.forEach(k=>DM.delete(k));await idb.del('meta','pack:'+id);await idb.del('meta','raw:'+id);buildRev();RP=null}
 
 let rTab='con',rQ='';
+const MNE={
+mid:{th:'ไก่ จิก เด็ก ตาย บน ปาก โอ่ง',rom:'Kài jìk dèk taai bon pàak òng',en:'A chicken pecks a child to death on the mouth of a water jar.',key:[['ไก่','ก'],['จิก','จ'],['เด็ก','ด'],['ตาย','ต'],['บน','บ'],['ปาก','ป'],['โอ่ง','อ']],tip:'ฎ and ฏ look like fancy versions of ด and ต.'},
+high:{th:'ผี ฝาก ถุง ข้าว สาร ให้ ฉัน',rom:'Phǐi fàak thǔng khâao sǎan hâi chǎn',en:'A ghost leaves a bag of uncooked rice for me.',key:[['ผี','ผ'],['ฝาก','ฝ'],['ถุง','ถ ฐ'],['ข้าว','ข ฃ'],['สาร','ส ศ ษ'],['ให้','ห'],['ฉัน','ฉ']],tip:'All three S letters (ส, ศ, ษ) are high class. ฐ goes with ถ, and ฃ (no longer used) goes with ข.'}};
+const mneHtml=cl=>{const m=MNE[cl];return m?`<div class="rule cl-${cl}"><div class="row" style="justify-content:space-between;flex-wrap:nowrap;align-items:flex-start"><div><b class="th" style="font-size:1.35rem;line-height:1.7">${m.th}</b><div style="font-weight:600">${m.rom}</div><div class="wa">${m.en}</div></div><button class="btn ic" data-a="spkw" data-v="${m.th}" aria-label="Play ${cl} class mnemonic">&#9835;</button></div><div class="row" style="margin:10px 0">${m.key.map(([w,c])=>`<span style="background:var(--sf);border-radius:12px;padding:4px 10px;text-align:center"><span class="th">${w}</span><br><b class="th" style="font-size:1.2rem">${c}</b></span>`).join('')}</div><div>${m.tip}</div></div>`:''};
 const RT=[['con','Consonants'],['vow','Vowels'],['mat','Tone matrix'],['mp','Minimal pairs'],['rul','Rules']];
 function runRef(){
 $('#r-seg').innerHTML=RT.map(([k,l])=>`<button role="tab" aria-selected="${k===rTab}" data-a="rtab" data-v="${k}">${l}</button>`).join('');
@@ -11,7 +15,7 @@ let h='';
 if(rTab==='con'){
 const q=rQ.toLowerCase(),L=CONS.filter(c=>!q||c.c===rQ||c.n.toLowerCase().includes(q)||c.m.toLowerCase().includes(q)||c.cl===q);
 h=`<input type="search" id="r-q" placeholder="Search a letter, name, meaning or class" value="${esc(rQ)}" style="margin-bottom:14px">`;
-['mid','high','low'].forEach(cl=>{const l=L.filter(c=>c.cl===cl);if(l.length)h+=`<h3 style="margin:16px 0 8px" class="cl-${cl} cut">${cl[0].toUpperCase()+cl.slice(1)} class · ${l.length}</h3><div class="grid">${l.map(c=>`<button class="tile cl-${cl}" data-a="spkw" data-v="${c.c}"><span class="g">${c.c}</span><span><b>${c.n}</b><small>${c.i||'–'} initial · ${c.f==='-'?'no':c.f} final · ${c.m}</small></span></button>`).join('')}</div>`});
+['mid','high','low'].forEach(cl=>{const l=L.filter(c=>c.cl===cl);if(l.length)h+=`<h3 style="margin:16px 0 8px" class="cl-${cl} cut">${cl[0].toUpperCase()+cl.slice(1)} class · ${l.length}</h3>${mneHtml(cl)}<div class="grid">${l.map(c=>`<button class="tile cl-${cl}" data-a="spkw" data-v="${c.c}"><span class="g">${c.c}</span><span><b>${c.n}</b><small>${c.i||'–'} initial · ${c.f==='-'?'no':c.f} final · ${c.m}</small></span></button>`).join('')}</div>`});
 if(!L.length)h+='<div class="empty">No match.</div>'}
 if(rTab==='vow'){
 h=`<p class="sub">Shown on ก. Tap to hear. Short vowels in a closed-off syllable make it dead; long ones keep it live.</p>`;

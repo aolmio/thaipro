@@ -1,5 +1,5 @@
 const BASE_SRC=[
-{id:'thcore',name:'thcore tone.json (GitHub aolmio/thcore)',urls:['https://raw.githubusercontent.com/aolmio/thcore/main/tone.json','https://cdn.jsdelivr.net/gh/aolmio/thcore@main/tone.json']},
+{id:'thcore',name:'thcore (aolmio/thcore)',urls:['https://raw.githubusercontent.com/aolmio/thcore/main/tone.json','https://cdn.jsdelivr.net/gh/aolmio/thcore@main/tone.json','https://aolmio.github.io/thcore/tone.json']},
 {id:'arn',name:'LEXiTRON top 5000 words (GitHub amornj/arn-thai)',urls:['https://raw.githubusercontent.com/amornj/arn-thai/main/thai_words.json','https://cdn.jsdelivr.net/gh/amornj/arn-thai@main/thai_words.json']},
 {id:'wpn',name:'Thai loanword dictionary, CC-BY 4.0 (GitHub wannaphong)',urls:['https://raw.githubusercontent.com/wannaphong/thai-english-transliteration-dictionary/main/dict.tsv','https://cdn.jsdelivr.net/gh/wannaphong/thai-english-transliteration-dictionary@main/dict.tsv']}];
 const sources=()=>BASE_SRC.concat(store.get('ttm.src',[]).map(x=>({...x,user:true})));
@@ -52,6 +52,7 @@ await idb.put('meta','pack:'+src.id,{n:rows.length,total,ts:Date.now(),url});
 buildRev();RP=null;
 return rows.length}
 const packInstall=async src=>{const g=await packGet(src);return packSave(src,g.ents,g.url,g.total)};
+async function refreshOwn(){const src=BASE_SRC[0],m=await idb.get('meta','pack:'+src.id);if(!online()||!m||Date.now()-m.ts<36e5)return;try{const g=await packGet(src);if(/^https:/.test(g.url))await packSave(src,g.ents,g.url,g.total)}catch{}}
 async function loadDict(){const rows=await idb.all('dict');rows.forEach(([k,v])=>DM.set(k,v));buildRev();RP=null}
 async function autoPacks(){
 for(const src of sources()){if(!(src.urls||[]).length||await idb.get('meta','pack:'+src.id))continue;try{const n=await packInstall(src);toast(`Dictionary pack saved: ${n} words`)}catch{}}}

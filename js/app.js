@@ -87,7 +87,7 @@ try{
 const files=await appFetch(),h=hashOf(files.map(f=>f.txt).join('')),old=store.get('ttm.ver','');
 try{const g=await navigator.serviceWorker.getRegistration();if(g)await g.update()}catch{}
 if(old&&old===h)return toast('You already have the latest version');
-try{const c=await caches.open('ttm-shell-v2');await Promise.all(files.map(f=>c.put(f.u,new Response(f.txt,{headers:{'Content-Type':f.type}}))))}catch{}
+try{const c=await caches.open('ttm-shell-v3');await Promise.all(files.map(f=>c.put(f.u,new Response(f.txt,{headers:{'Content-Type':f.type}}))))}catch{}
 store.set('ttm.ver',h);
 toast('Updated. Reloading…');setTimeout(()=>location.reload(),700)}
 catch(e){toast('Could not check: '+(e&&e.message||'failed'))}},
@@ -144,7 +144,9 @@ r.readAsText(f);e.target.value=''});
 document.addEventListener('click',e=>{const d=$('.set');if(d&&d.open&&!e.target.closest('.set'))d.open=false});
 function theme(l){document.documentElement.dataset.theme=l?'light':'dark';$('#theme').textContent=l?'Dark':'Light';store.set('ttm.light',l)}
 $('#theme').addEventListener('click',()=>theme(document.documentElement.dataset.theme!=='light'));
-$('#nav').innerHTML=`<div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="var(--ac)"/><path d="M6 21c5 4 8 3 11-3s5-9 9-7" fill="none" stroke="var(--on)" stroke-width="3.5" stroke-linecap="round"/></svg><span>Tone Master</span></div>`+TABS.map(([k,l])=>`<button class="tab ${PRIMARY.includes(k)?'pri':'sec'}" role="tab" data-t="${k}" aria-label="${esc(l)}">${ico(ICONS[k])}<span>${esc(SHORT[k]||l)}</span>${k==='review'?'<i hidden></i>':''}</button>`).join('')+`<button class="more" id="more" aria-expanded="false">${ico(ICONS.more)}<span>More</span></button>`;
+$('#nav').innerHTML=`<div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#fff"/><path d="M6 21c5 4 8 3 11-3s5-9 9-7" fill="none" stroke="#0c3b33" stroke-width="3.5" stroke-linecap="round"/><circle cx="26" cy="11" r="3.2" fill="#ffb000"/></svg><span>Tone Master</span></div>`+TABS.map(([k,l])=>`<button class="tab ${PRIMARY.includes(k)?'pri':'sec'}" role="tab" data-t="${k}" aria-label="${esc(l)}">${ico(ICONS[k])}<span>${esc(SHORT[k]||l)}</span>${k==='review'?'<i hidden></i>':''}</button>`).join('')+`<button class="more" id="more" aria-expanded="false">${ico(ICONS.more)}<span>More</span></button>`;
+[['analyze','Learn'],['practice','Practise'],['history','Your data']].forEach(([k,l])=>{const d=document.createElement('div');d.className='navgroup';d.textContent=l;$('#nav [data-t='+k+']').before(d)});
+$('.ex').open=matchMedia('(min-width:1180px)').matches;
 $('#more').addEventListener('click',()=>navMore(!$('#nav').classList.contains('open')));
 document.addEventListener('click',e=>{if(!e.target.closest('#nav'))navMore(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){navMore(false);$('.set').open=false}});
@@ -156,7 +158,7 @@ theme(store.get('ttm.light',window.matchMedia&&matchMedia('(prefers-color-scheme
 window.addEventListener('hashchange',()=>go(location.hash.slice(1)));
 window.addEventListener('offline',()=>{net();if(cur()==='offline')runOff()});
 window.addEventListener('online',()=>{net();if(cloudCfg.get().auto)syncNow(true);autoPacks();fonts.all(false).then(()=>{if(cur()==='offline')runOff()});if(cur()==='offline')runOff()});
-(async()=>{await loadDict();if(cloudCfg.get().auto&&providers().length&&online())await syncNow(true);await autoPacks();if(cur()==='offline')runOff();if(online())setTimeout(()=>fonts.all(false).then(()=>{if(cur()==='offline')runOff()}),5000)})();
+(async()=>{await loadDict();if(cloudCfg.get().auto&&providers().length&&online())await syncNow(true);await autoPacks();await refreshOwn();if(cur()==='offline')runOff();if(online())setTimeout(()=>fonts.all(false).then(()=>{if(cur()==='offline')runOff()}),5000)})();
 $('#rsys').value=ROMS;
 $('#rsys').addEventListener('change',e=>{ROMS=e.target.value;store.set('ttm.rom',ROMS);refresh()});
 $('#spd').value=String(RATE);

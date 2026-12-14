@@ -1,0 +1,72 @@
+nav{background:var(--stage);border:0;color:#fff}
+.brand{color:#fff;font-size:1.12rem}
+.brand svg{width:40px;height:40px}
+.tab,.more{color:#b7d3cb}
+.tab:hover{background:var(--stage2);color:#fff}
+.tab[aria-selected=true],.more.cur{background:var(--gold);color:var(--gold-ink)}
+.tab:focus-visible,.more:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
+.tab i{background:#fff;color:#a3140c}
+.navgroup{font-size:.78rem;font-weight:600;color:#86aca2;padding:14px 12px 4px;order:0}
+.top{background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--ln)}
+.top .where{font-size:1.3rem;font-weight:700}
+.card{border-radius:20px;box-shadow:var(--lift)}
+.btn{border-radius:999px;border-width:1.5px}
+.btn.p{font-weight:700}
+.btn.p:hover{filter:brightness(1.12)}
+.ic{background:var(--sf2);border-color:transparent}
+.seg{border-radius:999px;background:var(--sf2);padding:5px}
+.seg button{border-radius:999px;padding:0 18px}
+textarea,input[type=text],input[type=search],input[type=password],input[type=url],select{border-radius:14px}
+textarea{border-radius:20px;border-width:2px;padding:16px 18px;box-shadow:var(--lift)}
+.pill{background:var(--sf2)}
+#a-out>.card:first-child:not(.empty),.big{--tx:#fff;--mu:#b7d3cb;--sf:rgba(255,255,255,.08);--sf2:rgba(255,255,255,.14);--ln:rgba(255,255,255,.26);--ac:#ffb000;--on:#231800;color:#fff;border-color:transparent;background:repeating-linear-gradient(to bottom,transparent 0 31px,rgba(255,255,255,.07) 31px 32px),var(--stage)}
+#a-out>.card:first-child:not(.empty){padding:24px}
+.big{border-radius:20px;margin:4px 0 14px;padding:26px 14px;min-height:150px;display:flex;align-items:center;justify-content:center}
+.thbig{font-size:clamp(2.2rem,5vw,3.4rem)}
+#f-game .big{min-height:0;display:block}
+.hero{padding:18px 16px 8px}
+.sy{border-radius:16px;background:color-mix(in srgb,var(--c) 11%,var(--sf));min-width:76px}
+.sy[aria-pressed=true]{border-color:var(--c);box-shadow:0 0 0 2px var(--c)}
+.wd{background:transparent;padding:0;gap:6px}
+.wc{border-radius:18px;box-shadow:var(--lift);padding:16px}
+.opt{border-radius:16px;border-width:1.5px;border-bottom-width:5px;background:color-mix(in srgb,var(--c,var(--sf)) 9%,var(--sf));min-height:68px;transition:transform .08s}
+.opt:active:not(:disabled){transform:translateY(2px)}
+.tile{border-radius:16px;border-left-width:1px;border-color:color-mix(in srgb,var(--c) 30%,var(--ln));background:color-mix(in srgb,var(--c) 8%,var(--sf))}
+.tile .g{color:var(--c)}
+.tg{border:0;background:color-mix(in srgb,var(--c) 14%,transparent);border-radius:999px;padding:2px 9px}
+.rule{border-left:0;background:color-mix(in srgb,var(--c) 10%,var(--sf));border-radius:16px}
+.pg{border-radius:99px;height:10px}
+.pg i{background:var(--gold);border-radius:99px}
+.bar{background:var(--gold)}
+.ft{border-radius:16px;background:var(--sf)}
+th{background:var(--sf2)}
+th,td{border-width:0 0 1px}
+.stat b{font-size:2rem;color:var(--ac)}
+.setp{border-radius:22px}
+.five{display:grid;gap:4px}
+.five h3{font-size:clamp(1.15rem,2.4vw,1.5rem)}
+.five-g{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:12px}
+.five-c{cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;padding:16px 8px;border:0;border-radius:20px;background:var(--sf);box-shadow:var(--lift);border-top:6px solid var(--c);text-align:center}
+.five-c:hover{background:color-mix(in srgb,var(--c) 9%,var(--sf))}
+.five-c .g{font-size:2.6rem;font-weight:700;line-height:1.5}
+.five-c svg{width:100%;max-width:150px;height:auto}
+.five-c b{color:var(--c)}
+textarea::placeholder{font-size:1.05rem}
+@media(max-width:1023px){.navgroup{display:none}}
+@media(max-width:719px){
+nav{background:var(--stage);border-top:0;padding-inline:6px}
+nav.open{border-radius:24px 24px 0 0}
+.top .where{font-size:1.15rem}
+.more{color:#b7d3cb}
+.five-g{grid-template-columns:minmax(0,1fr);gap:8px}
+.five-c{display:grid;grid-template-columns:64px 92px minmax(0,1fr);grid-template-rows:auto auto;align-items:center;text-align:left;padding:6px 14px;column-gap:12px;border-top:0;border-left:6px solid var(--c);border-radius:16px}
+.five-c .g{grid-row:1/3;font-size:2.2rem}
+.five-c svg{grid-row:1/3}
+.five-c b{align-self:end}
+.five-c .wa{align-self:start}
+.big{min-height:128px}
+#v-analyze .sub{display:none}
+#v-analyze textarea{min-height:96px}
+.five-c{min-height:0}
+.five-c svg{max-height:74px}
+}

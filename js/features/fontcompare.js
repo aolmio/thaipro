@@ -49,14 +49,14 @@ box.innerHTML=`<div class="row" style="justify-content:space-between"><span clas
 <div class="wa" style="text-align:center">${a==='looped'?'This text is in a font with heads':'This text is in a headless font'}</div>
 <div class="th" style="font-family:${fam(sh[0])};font-weight:700;font-size:clamp(3rem,10vw,5rem);line-height:1.3;text-align:center;padding:6px 0">${esc(w)}</div>
 <div class="sub" style="text-align:center">Tap the same text. These ${b==='loopless'?'headless':'head'} fonts show similar but different texts.</div>
-<div class="fgc" style="margin-top:12px;grid-template-columns:repeat(auto-fill,minmax(140px,1fr))">${opts.map((o,i)=>`<button class="ft" data-a="fans" data-v="${i}" style="font-family:${fam(o.id)}">${esc(o.t)}<small style="display:block;font:600 .7rem Figtree;color:var(--mu)">${i+1}</small></button>`).join('')}</div>
+<div class="fgc" style="margin-top:12px;grid-template-columns:repeat(auto-fill,minmax(140px,1fr))">${opts.map((o,i)=>`<button class="ft" data-a="fans" data-v="${i}" style="font-family:${fam(o.id)}">${esc(o.t)}<small style="display:block;font:600 .7rem 'TTM UI';color:var(--mu)">${i+1}</small></button>`).join('')}</div>
 <div id="f-fb" class="wa" style="margin-top:14px;text-align:center" aria-live="polite"></div>
 <div class="row" style="justify-content:center;margin-top:10px"><button class="btn p" id="f-nx" data-a="fnext" hidden>${F.round>=FR?'See result':'Next (Enter)'}</button></div>`;
 fScore()}
 function fAns(v){
 if(F.ans||!F.cur)return;F.ans=true;F.tot++;
 const c=F.cur,i=+v,ok=c.opts[i].t===c.w;
-$$('#f-game .ft').forEach((b,j)=>{b.disabled=true;b.insertAdjacentHTML('beforeend',`<small style="display:block;font:600 .7rem Figtree;color:var(--mu)">${esc(FM[c.opts[j].id].fam)}</small>`);if(c.opts[j].t===c.w)b.classList.add('ok');else if(j===i)b.classList.add('ng')});
+$$('#f-game .ft').forEach((b,j)=>{b.disabled=true;b.insertAdjacentHTML('beforeend',`<small style="display:block;font:600 .7rem 'TTM UI';color:var(--mu)">${esc(FM[c.opts[j].id].fam)}</small>`);if(c.opts[j].t===c.w)b.classList.add('ok');else if(j===i)b.classList.add('ng')});
 if(ok){F.sc++;F.st++}else F.st=0;
 award(ok?8:1,{ok,font:1,combo:F.st});
 $('#f-fb').innerHTML=`${ok?'Correct':'Not quite'}: the text was <b class="th">${esc(c.w)}</b>. The others were similar: ${c.opts.filter(o=>o.t!==c.w).map(o=>`<span class="th">${esc(o.t)}</span>`).join(' · ')}`;
